@@ -1,0 +1,11 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+
+{% if request.user.user_type == 'Author' %}
+  <a href="{% url "addposturl" %}">Add Post</a>
+{% else %}
+  <p><a href="{% url "listurl" %}">list</a></p>
+{% endif %}
+
+{% endblock body %}

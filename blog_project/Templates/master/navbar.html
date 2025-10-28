@@ -1,0 +1,14 @@
+<ul>
+  <li><a href="{% url 'homeurl' %}">Home</a></li>
+  <li><a href="{% url 'signupurl' %}">Register</a></li>
+  <li><a href="{% url 'loginurl' %}">Login</a></li>
+
+  <li><a href="{% url 'posturl' %}">Posts</a></li>
+  
+{% if request.user.user_type == "Author" %}
+    <li><a href="{% url 'addposturl' %}">Add Post</a></li>
+{% endif %}
+
+  
+  <li><a href="{% url 'logouturl' %}">Logout</a></li>
+</ul>

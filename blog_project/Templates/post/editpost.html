@@ -1,0 +1,62 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<body>
+
+  <div class="container">
+    <h2>Edit Post</h2>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Title -->
+      <label for="title">Post Title</label>
+      <input type="text" id="title" name="title" value="{{ posts.title }}" placeholder="Enter post title" required>
+
+      <!-- Content -->
+      <label for="content">Content</label>
+      <textarea id="content" name="content"  value="{{ posts.content }}"  placeholder="Write your content here..." required>{{ posts.content }}</textarea>
+
+      <!-- Category -->
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">-- Select Category --</option>
+        <option value="Technology" {% if posts.category == 'Technology' %}selected{% endif %}>Technology</option>
+        <option value="Lifestyle" {% if posts.category == 'Lifestyle' %}selected{% endif %}>Lifestyle</option>
+        <option value="Business" {% if posts.category == 'Business' %}selected{% endif %}>Business</option>
+      </select>
+
+      <!-- Status -->
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        <option value="">-- Select Status --</option>
+        <option value="Pending" {% if posts.status == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Publish" {% if posts.status == 'Publish' %}selected{% endif %}>Publish</option>
+        <option value="Reject" {% if posts.status == 'Reject' %}selected{% endif %}>Reject</option>
+      </select>
+
+      <!-- Image -->
+      <label for="image">Current Image</label>
+      {% if posts.image %}
+        <img src="{{ posts.image.url }}" alt="{{ posts.title }}" style="max-width:150px; margin-bottom:10px;">
+      {% else %}
+        <p>No image uploaded</p>
+      {% endif %}
+      <input type="file" id="image" name="image" accept="image/*">
+
+      <!-- Published Date -->
+      <label for="published_date">Published Date</label>
+      <input type="date" id="published_date" name="published_date" value="{{ posts.published_date|date:'Y-m-d' }}">
+
+      <!-- Submit -->
+      <button type="submit" class="btn">Update Post</button>
+      <a href="{% url 'listurl' %}">Back to List</a>
+    </form>
+
+    <div class="footer">
+      <p>Created by {{ request.user.username }}</p>
+    </div>
+  </div>
+
+</body>
+{% endblock body %}
